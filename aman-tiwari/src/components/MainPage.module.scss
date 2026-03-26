@@ -1,0 +1,25 @@
+@use '@/styles/abstracts' as *;
+
+.page {
+  background: $color-bg-grey;
+  min-height: 100vh;
+  padding: 0;
+}
+
+.contentWrapper {
+  display: flex;
+  justify-content: center;
+  flex-wrap: nowrap;
+  padding: $spacing-sm;
+  margin: 0 $spacing-s;
+  gap: $spacing-6;
+}
+
+.dragOverlay {
+  padding: $spacing-s;
+  background: $color-white;
+  border-radius: $radius-md;
+  box-shadow: $shadow-md;
+  transform: rotate(2deg);
+  width: 220px;
+}

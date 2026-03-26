@@ -1,0 +1,185 @@
+@use '@/styles/abstracts' as *;
+
+$panel-width:220px;
+
+.panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: $z-panel;
+  background: $color-white;
+  border-radius: $spacing-sm;
+  box-shadow: $shadow-lg;
+  padding: $spacing-md;
+  width: $panel-width;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-14;
+  animation: popIn 0.15s ease;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-6;
+}
+
+.label {
+  font-family: $font-primary;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-l;
+  color: $color-text;
+}
+
+.dateWrapper {
+  font-family: $font-primary;
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: $spacing-sm;
+  font-size: $font-size-xs;
+  height: $spacing-xl;
+  box-sizing: border-box;
+  gap: $spacing-sm;
+  padding-right: 0;
+  border-radius: $spacing-xs;
+  background: $color-border-light;
+
+  border: $border-xs;
+  transition: border-color 0.2s;
+
+  &:focus-within {
+    border-color: $color-secondary;
+  }
+}
+
+.displayValue {
+  flex: 1;
+  font-size: $font-size-xs;
+  color: $color-text-main;
+  letter-spacing: 0.4px;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.placeholder {
+  color: $color-gray;
+}
+
+.hiddenInput {
+  font-family: $font-primary;
+  font-size: $font-size-xs;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.iconBtn {
+  @include flex-center;
+  flex-shrink: 0;
+  width: $spacing-30;
+  height: $spacing-30;
+  background: $color-white;
+  border: none !important;
+  border-left: $border-xs !important;
+  border-radius: 0 $spacing-xs $spacing-xs 0;
+  color: $color-gray;
+  cursor: pointer;
+  transition: background 0.15s;
+  z-index: 1;
+
+  &:hover {
+    background: $color-light;
+  }
+
+  svg {
+    width: $spacing-14;
+    height: $spacing-14;
+  }
+}
+
+.selectWrapper {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    right: $spacing-s;
+    top: 50%;
+    transform: translateY(-50%);
+    width: $spacing-sm;
+    height: $spacing-sm;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238898aa' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: contain;
+    pointer-events: none;
+  }
+}
+
+.select {
+  font-family: $font-primary;
+  font-size: $font-size-xs;
+  color: $color-gray;
+  background: $color-border-light;
+  border: $border-xs;
+  border-radius: $spacing-6;
+  padding: $spacing-sm $spacing-lx $spacing-sm $spacing-s;
+  width: 100%;
+  appearance: none;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.15s;
+
+  &:focus {
+    border-color: $color-secondary;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: $spacing-sm;
+  margin-top: $spacing-vsm;
+}
+
+.resetBtn,
+.filterBtn {
+  flex: 1;
+  padding: $spacing-6 0;
+  border: none;
+  border-radius: $spacing-6;
+  font-family: $font-primary;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-l;
+  cursor: pointer;
+  transition: opacity 0.15s;
+
+  &:hover {
+    opacity: 0.88;
+  }
+}
+
+.resetBtn {
+  background: $color-light;
+  color: $color-text-light;
+}
+
+.filterBtn {
+  background: $color-secondary;
+  color: $color-white;
+}
