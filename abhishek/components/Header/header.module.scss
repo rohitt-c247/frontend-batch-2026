@@ -1,0 +1,75 @@
+@use "@/styles/_variables" as *;
+@use "@/styles/_mixins" as *;
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $space-4 $space-6;
+  background: $color-white;
+  border-bottom: 1px solid $color-gray-200;
+  width: 100%;
+  margin: 0;
+  box-sizing: border-box;
+  flex-wrap: wrap;
+  gap: $space-2;
+}
+
+
+.left {
+  @include row;
+  min-width: 0;
+
+  .title {
+    @include text($text-lg, 600, $color-gray-900);
+    @include reset-margin;
+  }
+}
+
+.right {
+  @include row($space-4);
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+
+.dateTime {
+  text-align: right;
+  line-height: 1.2; 
+
+  .label {
+    @include text($text-xs, 400, $color-gray-500);
+    @include reset-margin;
+  }
+
+  .value {
+    @include text($text-sm, 600, $color-gray-900);
+    margin: $space-1 0 0 0; 
+    white-space: nowrap;
+  }
+}
+
+
+.user {
+  @include row($space-2);
+  white-space: nowrap; 
+}
+
+.dots {
+  width: 32px;
+  height: 32px;
+  border: 1px solid $color-gray-300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius-sm;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.userName {
+  @include row($space-1);
+  @include text($text-sm, 500, $color-gray-900);
+  cursor: pointer;
+  @include reset-margin;
+}
