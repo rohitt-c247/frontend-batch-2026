@@ -1,0 +1,293 @@
+@use "@/styles/variables" as *;
+@use "@/styles/mixins" as *;
+
+/* OUTER CONTAINER */
+.outerWrapper {
+  background-color: $bg-white;
+  border: 1px solid $border-light;
+  overflow: hidden;
+  padding: 0 $padding-outer;
+}
+
+/* MAIN HEADER CONTAINER */
+.mainHeaderContainer {
+  @include flex-row($gap-tables);
+  text-align: center;
+}
+
+.headerGroup {
+  @include flex-column;
+}
+
+.topLabel {
+  @include font-size($font-size-title);
+  @include font-weight(700);
+  color: $navy-dark;
+  padding: $gap-tables 0;
+  border-bottom: 2px solid $border-light;
+  margin-bottom: $spacing-6px;
+}
+
+.subHeaderRow {
+  @include flex-row;
+  @include font-size($font-size-xs);
+  @include font-weight(500);
+  color: $text-secondary;
+}
+
+.bottomLabels {
+  @include flex-row;
+  @include font-size($font-size-xs);
+  @include font-weight(500);
+  color: $text-secondary;
+
+  div {
+    @include flex-center;
+  }
+}
+
+.redText {
+  color: $text-red;
+}
+
+/* CATEGORY ROW */
+.categoryRow {
+  @include flex-row($gap-tables);
+  margin-bottom: 0;
+}
+
+/* MINI TABLE */
+.miniTable {
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  flex-shrink: 0;
+  background-color: $bg-white;
+  border-radius: $spacing-6px;
+  overflow: hidden;
+  border: 1px solid $border-light;
+
+  th,
+  td {
+    @include table-cell-base;
+    border-top: none;
+    border-left: none;
+    border-right: 1px solid $border-light;
+    border-bottom: 1px solid $border-light;
+  }
+
+  /* last rowspan cell — right+bottom covered by table outer border */
+  td[rowspan]:last-child {
+    border-right: none;
+    border-bottom: none;
+  }
+
+  /* non-last rowspan cells — keep right border, only remove bottom */
+  td[rowspan]:not(:last-child) {
+    border-right: 1px solid $border-light;
+    border-bottom: none;
+  }
+
+  /* last row non-rowspan cells — bottom covered by table outer border */
+  tr:last-child td:not([rowspan]) {
+    border-bottom: none;
+  }
+
+  /* tables with no rowspan — last column right border removal */
+  tbody:not(:has(td[rowspan])) td:last-child,
+  tbody:not(:has(td[rowspan])) th:last-child {
+    border-right: none ;
+  }
+
+  /* header last column */
+  th:last-child {
+    border-right: none;
+  }
+}
+
+/* HEADER CELLS */
+.th {
+  background-color: $bg-header-cell;
+  @include font-weight(600);
+  @include font-size($font-size-cell);
+  color: $text-secondary;
+}
+
+.thRed {
+  color: $text-red;
+}
+
+/* CATEGORY CELL */
+.category {
+  background-color: $navy-dark !important;
+  color: $bg-white !important;
+  @include font-weight(600);
+  @include font-size($font-size-base);
+  text-align: center;
+  text-transform: capitalize;
+}
+
+/* SECTION CELL */
+.sectionCell {
+  text-align: left;
+  padding-left: $gap-categories;
+  @include font-weight(400);
+  color: $text-secondary;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* NUMERIC CELLS */
+.numCell {
+  color: $text-secondary;
+}
+
+/*  ROW STRIPE  */
+.plain td {
+  background-color: $bg-white;
+}
+
+.striped td {
+  background-color: $bg-stripe;
+}
+
+/* CATEGORIES WRAPPER */
+.categoriesWrapper {
+  @include flex-column($gap-categories);
+  padding: $padding-section;
+}
+
+/* TOTALS BLOCK */
+.totalsBlock {
+  @include flex-end;
+  background-color: transparent;
+  padding: 0px $font-size-score;
+}
+
+.totalsInner {
+  @include width(calc(75px * 4 + #{$gap-tables}));
+  border-top: 1px solid $border-medium;
+  border-bottom: 1px solid $border-light;
+  margin-bottom: $spacing-6px;
+  background-color: $bg-white;
+}
+
+.totalsTitleRow {
+  text-align: center;
+  @include font-weight(600);
+  @include font-size($font-size-base);
+  color: $text-secondary;
+  padding: $spacing-6px 0;
+  border-bottom: 1px solid $border-light;
+}
+
+.totalsValuesRow {
+  @include flex-row;
+  align-items: center;
+}
+
+.totalsCell {
+  flex: 1;
+  text-align: center;
+  @include font-size($font-size-base);
+  //font-weight: 600;
+  color: $text-primary;
+  padding: $gap-tables 0;
+  border-bottom: 1px solid $border-medium;
+}
+
+/* OVERALL SAFETY SCORE BAR  */
+.safetyScoreBar {
+  @include flex-end;
+  align-items: center;
+  gap: $gap-tables;
+  padding: $font-size-title $gap-categories;
+  background-color: $bg-stripe;
+  border: 1px solid $border-light;
+  border-radius: $spacing-6px;
+  margin: $gap-categories 0px;
+  margin-right: $gap-categories;
+}
+
+.safetyLabel {
+  @include font-size($font-size-label);
+  @include font-weight(600);
+  padding: 0px $padding-outer;
+  color: $text-secondary;
+}
+
+.safetyValue {
+  @include font-size($font-size-score);
+  @include font-weight(800);
+  color: $text-primary;
+}
+
+/* MINI TABLE WIDTHS */
+.table1 {
+  @include width(335px);
+}
+
+.table2 {
+  @include width(375px);
+}
+
+.table3 {
+  @include width(150px);
+}
+
+/* COLUMN WIDTHS */
+.colCategory {
+  @include width(100px);
+}
+
+.colSection {
+  @include width(160px);
+}
+
+.colNum {
+  @include width(75px);
+}
+
+/* HEADER GROUP WIDTHS */
+.headerOverview {
+  @include width(335px);
+}
+
+.headerScoring {
+  @include width(533px);
+}
+
+.headerAdjusted {
+  @include width(308px);
+}
+
+/* HEADER CELL WIDTHS */
+.wNum {
+  @include width(75px);
+}
+
+.wNum2 {
+  @include width(150px);
+}
+
+.wSection {
+  @include width(160px);
+}
+
+.wCat {
+  @include width(100px);
+}
+
+.wGap {
+  @include width(8px);
+}
+
+.emptyTable {
+  border: none ;
+
+  td,
+  tr {
+    border: none ;
+    background: transparent;
+  }
+}
