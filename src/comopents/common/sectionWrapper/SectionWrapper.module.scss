@@ -1,0 +1,36 @@
+@use '@/styles/abstracts/variables' as *;
+@use '@/styles/abstracts/mixins' as *;
+.wrapper {
+  width: 100%;
+  border-radius: $radius-md;
+  overflow: visible;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  background-color: $white-color;
+}
+
+.header {
+  @include flex-align-between;
+  background-color: $primary-color;
+  padding: $spacing-2 $spacing-7;
+  border-radius: $radius-md $radius-md 0 0;
+  min-height: 48px;
+}
+
+.title {
+  font-size: $font-size-md;
+  font-weight: $font-weight-600;
+  color: $white-color;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+.addButton {
+  svg {
+    margin-left: $spacing-1;
+  }
+}
+
+.body {
+  padding: $spacing-7 $spacing-10;
+  background-color: $white-color;
+  border-radius: 0 0 $radius-md $radius-md;
+}

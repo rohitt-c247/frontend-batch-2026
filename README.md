@@ -1,1 +1,0 @@
-# frontend-batch-2026
